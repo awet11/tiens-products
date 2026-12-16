@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ti">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIENS Products Catalog & USD Price List</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#f4f7f5;color:#1e293b;padding-bottom:90px}
+header{background:#0f6b3e;color:#fff;padding:18px;text-align:center}
+header h1{font-size:1.35rem;margin-bottom:5px}
+header p{font-size:.88rem;margin-bottom:10px}
+.links a,.links button{display:inline-block;margin:3px;padding:6px 12px;border-radius:20px;text-decoration:none;font-weight:700;font-size:.84rem;background:rgba(0,0,0,.25);color:#fff;border:none;cursor:pointer}
+.links a.wa{background:#25d366;color:#052e16}
+.links button.dl{background:#d4af37;color:#111}
+.ad{max-width:1100px;margin:10px auto;text-align:center}
+.bar{max-width:1100px;margin:12px auto;padding:0 12px}
+input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;margin-bottom:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tab{background:#fff;border:1px solid #cbd5e1;padding:7px 12px;border-radius:18px;font-size:.82rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.tab.on{background:#0f6b3e;color:#fff;border-color:#0f6b3e}
+.grid{max-width:1100px;margin:10px auto;padding:0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
+.card{background:#fff;border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.pic{position:relative;height:185px;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e2e8f0}
+.pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+.b1,.b2{position:absolute;top:8px;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:5px}
+.b1{left:8px;background:#0f6b3e;color:#fff}
+.b2{right:8px;background:#f1f5f9;border:1px solid #cbd5e1}
+.txt{padding:12px;flex-grow:1}
+.txt h3{font-size:1rem;color:#09492a;margin-bottom:6px}
+.ti{font-size:.88rem;line-height:1.4;margin-bottom:6px}
+.en{font-size:.8rem;line-height:1.35;color:#475569;border-top:1px dashed #e2e8f0;padding-top:5px}
+.ft{padding:10px 12px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center}
+.pr{font-size:1.25rem;font-weight:800;color:#0f6b3e}
+.btn{background:#0f6b3e;color:#fff;border:none;padding:7px 12px;border-radius:7px;font-weight:700;cursor:pointer}
+.btn.ok{background:#b45309}
+footer{text-align:center;padding:20px 14px;color:#475569;font-size:.84rem;border-top:1px solid #e2e8f0;margin-top:20px}
+.copy{margin-top:8px;font-weight:700;color:#09492a;font-size:.92rem}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#09492a;color:#fff;padding:10px 14px;display:none;justify-content:space-between;align-items:center;z-index:99}
+.cart button{background:#25d366;color:#052e16;border:none;padding:8px 12px;border-radius:7px;font-weight:800;cursor:pointer}
+</style>
+<script data-cfasync="false" src="https://bicea.org"></script>
+</head>
+<body>
+<header>
+  <h1>TIENS Products & USD Price Guide</h1>
+  <p>ዝርዝር ፍርያት ቲየንስ፡ ጥቕሞምን ዋጋኦምን ብዶላር ($)</p>
+  <div class="links">
+    <a href="tel:0749865823">📞 0749865823</a>
+    <a class="wa" href="https://wa.me" target="_blank">💬 WhatsApp</a>
+    <button class="dl" onclick="dlApp()">⬇️ Download App</button>
+  </div>
+</header>
+<div class="ad" id="ad1"></div>
+<div class="bar">
+  <input id="q" placeholder="ፍርያት ድለ / Search product...">
+  <div class="tabs">
+    <button class="tab on" data-c="all">ኩሉ / All (33)</button>
+    <button class="tab" data-c="sup">መኣዛታት / Supplements</button>
+    <button class="tab" data-c="skn">ጽባቐ ቆርበት / Skincare</button>
+    <button class="tab" data-c="per">ንጽህና / Personal</button>
+    <button class="tab" data-c="dev">መሳርሒታት / Devices</button>
+  </div>
+</div>
+<div class="grid" id="g"></div>
+<div class="ad" id="ad2"></div>
+<footer>
+  <p>ንምእዛዝ ብቁጽሪ ተሌፎን <strong>0749865823</strong> ደውሉ ወይ ብ WhatsApp ጸሓፉልና።<br>For orders & inquiries, call or WhatsApp <strong>0749865823</strong>.</p>
+  <div class="copy">&copy; 2026 Awet Tsegay | All Rights Reserved | Tel: 0749865823</div>
+</footer>
+<div class="cart" id="cb">
+  <span id="cs"></span>
+  <button onclick="wa()">💬 WhatsApp ኣዝዝ</button>
+</div>
+<script id="raw" type="text/plain">
+A01|Nutrient Calcium Powder|23.90|10 Bags|sup|ንጥዕና ኣዕጽምትን ስንን ዘድሊ ካልሲየምን ቪታሚናትን ብምምላእ ሓፈሻዊ ጉልበት ኣካላት ይድግፍ።|Supports strong bones, teeth, and overall body vitality.
+A02|Nutrient Calcium Powder with Metabolic Factors|28.60|10 Bags|sup|መጠን ሽኮርን ሜታቦሊዝምን ኣካላት ንምምጥጣን ዝሕግዝ ፍሉይ ካልሲየም ፓውደር።|Supports balanced blood sugar metabolism and daily calcium needs.
+A03|Calcium Powder for Children|22.70|10 Bags|sup|ንዕብየት ቆልዑ፡ ንጥንካረ ኣዕጽምትን ኣእምሮኣዊ ንቕሓትን ዝሕግዝ መኣዛ።|Supports healthy bone growth and cognitive nutrition in children.
+A04|Lecithin + Calcium 0.4g*30|12.00|30 Caps|sup|ንዝኽርን ንቕሓት ኣእምሮን ከምኡውን ንጥዕና ኣዕጽምቲ ዝሕግዝ ካፕሱል።|Supports brain function, memory, focus, and daily calcium.
+A05|Lipid Metabolic Management Tea|24.30|40 Bags|sup|ስብሒ ኣካላት ንምምጥጣን፡ ምሕቓቕ መግቢ ንምስላጥን ኣካላት ንምጽራይን ዝሕግዝ ሻሂ።|Supports healthy lipid metabolism, digestion, and cleansing.
+A06|Cell Rejuvenation Capsules|45.20|150 Caps|sup|ዋህዮታት ኣካላት ንምሕዳስ፡ ድኻም ንምንካይን ኦክስጅን ኣብ ደም ንምምሕያሽን ይሕግዝ።|Rich in antioxidants for cellular vitality and stamina.
+A07|Cordyceps Mycelium Capsules|47.50|100 Caps|sup|ዓቕሚ ምክልኻል ሕማም (Immunity) የሐይል፡ ንጥዕና ሳንቡእን ኩሊትን ድማ ይድግፍ።|Strengthens immune resilience, respiratory wellness, and energy.
+A08|Vitality Softgels Capsules|32.20|30 Caps|sup|ንጥዕና ልብን ቆርበትን ከምኡውን ንሓፈሻዊ ጽንዓት ኣካላት ዝሕግዝ ቪታሚን E ዘለዎ።|Supports cardiovascular health, skin nourishment, and vitality.
+A09|Zinc Cream Supplement|13.30|60 Caps|sup|ሸውሃት መግቢ ንምምሕያሽ፡ ንጥዕና ቆርበትን ጸጉርን ከምኡውን ንምክልኻል ሕማም ይሕግዝ።|Supports immune defense, appetite balance, and skin repair.
+A10|Chitosan Capsules|38.00|100 Caps|sup|ካብ መግቢ ዝመጽእ ዘይድለ ስብሕን መርዛም ነገራትን ንምውጋድን ንምሕቓቕ መግብን ይሕግዝ።|Natural dietary fiber supporting digestive cleansing and weight control.
+A11|Tianshi Grape Extract Capsules|48.70|60 Caps|sup|ንጥዕና ልብን ዑደት ደምን ዝድግፍ ሓያል ተፈጥሮኣዊ መኣዛ (Antioxidant)።|Contains grape seed extract and resveratrol for heart health.
+A12|Slimming Tea 1.5g*40|26.60|40 Bags|sup|ክብደት ኣካላት ንምቁጽጻር፡ ስብሒ ንምቅጻልን ምሕቓቕ መግቢ ንምቅላልን ዝሕግዝ ሻሂ።|Supports healthy weight management and metabolic balance.
+A13|Spirulina Capsules 0.25g|33.40|100 Caps|sup|ብፕሮቲንን ቪታሚናትን ዝሃብተመ ተፈጥሮኣዊ መግቢ ኮይኑ ጉልበትን ዓቕሚ ኣካላትን ይውስኽ።|Nutrient-dense algae rich in plant protein, iron, and vitamins.
+A20|Tianshi Toothpaste 135g|8.50|135g|per|ስኒ ንምጽራይ፡ ንጥዕና ግርጻን ንምሕላውን ጽሩይ ትንፋስ ንምሃብን ዝሕግዝ ኮልጌት (Toothpaste)።|Herbal toothpaste for clean teeth, healthy gums, and fresh breath.
+D01|Unimen|55.30|60 Caps|sup|ንጥዕና ደቂ ተባዕትዮ፡ ንጉልበትን ንሓፈሻዊ ጽንዓት ኣካላትን ዝተዳለወ ፍሉይ መኣዛ።|Nutritional support for men's vitality, stamina, and wellness.
+D02|Uniwomen|55.30|60 Caps|sup|ንጥዕና ደቂ ኣንስትዮ፡ ንሚዛን ሆርሞንን ንጽባቐ ቆርበትን ዝተዳለወ ፍሉይ መኣዛ።|Formulated for women's hormonal balance and daily energy.
+D03|Capellus Natural Shampoo|18.60|490ml|per|ንንቑጽን ንቡርን ጸጉሪ ብተፈጥሮኣዊ መንገዲ ዘጽርን ዘለምልምን ሻምፖ።|Gentle botanical shampoo that cleanses and nourishes hair.
+E01|TIANE Hydra Cleanser|21.90|100ml|skn|ቆርበት ገጽ ከየንቀጸ ብዕምቆት ዘጽሪ ናይ ገጽ መሕጸቢ።|Deep-cleansing facial wash that retains skin moisture.
+E02|TIANE Hydra Petal Lotion|44.40|140ml|skn|ንቆርበት ገጽ ርጥበትን ልስላሰን ዝህብ ፈሳሲ ሎሽን።|Hydrating floral lotion that refreshes and softens skin.
+E03|TIANE Hydra Eye Essence|39.00|15ml|skn|ኣብ ከባቢ ዓይኒ ዝርከብ ረቂቕ ቆርበት ዘለምልምን ድኻም ዓይኒ ዝንክን ኤሰንስ።|Eye essence that hydrates delicate skin around the eyes.
+E04|CELLESTIANE Hydra Facial Essence|49.80|30ml|skn|ንቆርበት ገጽ ብርሃንን ጽባቐን ዝህብ ዝተጻረየ ናይ ገጽ ሴረም (Essence)።|Concentrated facial serum for deep hydration and radiant skin.
+E05|TIANE Hydra Defending Emulsion|44.40|100ml|skn|ንቆርበት ካብ ምንቃጽ ዝከላኸልን ሚዛን ርጥበት ዝሕሉን ኢመልሽን።|Protective emulsion that locks in moisture and skin barrier.
+E06|TIANE Hydra All-In-Cream|58.40|50g|skn|ንቆርበት ገጽ ምሉእ መዓልቲ ዝምግብን ዘለምልምን ክሬም።|Rich all-in-one moisturizing cream for smooth, soft skin.
+F01|Dicho Fruit & Veg & Dish Detergent|14.30|1000ml|per|ፍረታት፡ ኣሕምልትን ኣቕሑ ገዛን ብዘይ ጎዳኢ ኬሚካል ዘጽሪ ፈሳሲ ሳሙና።|Plant-based detergent safe for fruits, vegetables, and dishes.
+F02|Dicho Underclothes Cleanser|16.50|1000ml|per|ንውሽጣዊ ክዳውንቲ ብልስሉስን ንቆርበት ብዘይጎድእን መንገዲ ዘጽሪ ፈሳሲ።|Gentle, antibacterial formula for washing delicate underclothes.
+G01|Tiens Malt Matsutake Powder|29.40|360g|sup|ብMatsutake ዝተዳለወ መኣዛዊ ፓውደር ኮይኑ ዓቕሚ ምክልኻል ኣካላትን ሓፈሻዊ ጥዕናን ይድግፍ።|Composite powder with Matsutake extract for immune wellness.
+G24|Tiens Aura Energy Stone|81.40|Pendant|dev|ኣብ ክሳድ ዝእሰር ናይ ጸዓት ስልማት (Pendant) ኮይኑ ሚዛን ጸዓት ኣካላት ንምድጋፍ ይውዕል።|Mineral energy pendant supporting personal energy balance.
+H01|Gymnema Tablets|34.30|120 Tabs|sup|መጠን ሽኮር ኣብ ደም ንምምጥጣንን ህርፋን ሽኮር ንምንካይን ዝሕግዝ ተፈጥሮኣዊ ታብሌት።|Herbal tablets supporting healthy blood glucose metabolism.
+H10|Airiz Sanitary (Day Use)|5.60|10 Pads|per|ንመዓልታዊ ኣገልግሎት ዝውዕል፡ ንጹህን ምቹእን ናይ ደቂ ኣንስትዮ ሞዴስ (Sanitary Pad)።|Breathable daytime sanitary pads with active oxygen strip.
+H11|Airiz Panty Liner|6.80|30 Pads|per|ንመዓልታዊ ጽሬትን ምቾትን ዝውዕል ረቂቕ ናይ ኣዋልድ ሞዴስ (Panty Liner)።|Ultra-thin daily panty liners for freshness and comfort.
+H12|Airiz Sanitary Napkin (Night Use)|5.60|10 Pads|per|ንለይቲ ዝውዕል ልዑል ምምጣጥ ዘለዎ ምቹእ ናይ ደቂ ኣንስትዮ ሞዴስ (Night Pad)።|Extra-absorbent overnight sanitary pads for protection.
+H14|Multifunctional Head Care Apparatus|214.30|TQZ06|dev|ንርእስን ኣካላትን ብምሕሳይ ዑደት ደም ንምምሕያሽን ድኻም ንምፍኳስን ዝሕግዝ ኤሌክትሮኒካዊ መሳርሒ።|Portable device for scalp and body acupressure massage.
+H06|Cordycafé|16.80|12 Bags|sup|ምስ Cordyceps ዝተዋሃሃደ ጥዑም ቡን ኮይኑ ንቕሓትን ጉልበትን ይህብ።|Instant coffee enriched with Cordyceps for daily energy.
+</script>
+<script>
+const rows = document.getElementById("raw").textContent.trim().split("\n");
+const list = rows.map(r => {
+  const a = r.split("|");
+  return { code: a.at(0), name: a.at(1), usd: parseFloat(a.at(2)), spec: a.at(3), cat: a.at(4), ti: a.at(5), en: a.at(6) };
+});
+let sel = new Set(), cat = "all";
+
+function render() {
+  const g = document.getElementById("g");
+  const q = document.getElementById("q").value.toLowerCase();
+  g.innerHTML = "";
+  list.filter(p => (cat === "all" || p.cat === cat) && (p.code + p.name + p.ti + p.en).toLowerCase().includes(q)).forEach(p => {
+    const ok = sel.has(p.code);
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const pic = document.createElement("div");
+    pic.className = "pic";
+    pic.innerHTML = `<span class="b1">${p.code}</span><span class="b2">${p.spec}</span><img src="images/${p.code}.jpg" onerror="this.onerror=null;this.src='images/${p.code}.png'">`;
+
+    const txt = document.createElement("div");
+    txt.className = "txt";
+    txt.innerHTML = `<h3>${p.name}</h3><div class="ti">${p.ti}</div><div class="en">${p.en}</div>`;
+
+    const ft = document.createElement("div");
+    ft.className = "ft";
+    ft.innerHTML = `<div><small>Price (USD)</small><div class="pr">$${p.usd.toFixed(2)}</div></div><button class="btn ${ok ? 'ok' : ''}" onclick="tog('${p.code}')">${ok ? '✓ ተመሪጹ' : '+ ሕረይ'}</button>`;
+
+    card.appendChild(pic);
+    card.appendChild(txt);
+    card.appendChild(ft);
+    g.appendChild(card);
+  });
+}
+
+function tog(code) {
+  sel.has(code) ? sel.delete(code) : sel.add(code);
+  const cb = document.getElementById("cb");
+  if (!sel.size) { cb.style.display = "none"; } else {
+    let tot = 0;
+    sel.forEach(x => { const it = list.find(p => p.code === x); if (it) tot += it.usd; });
+    cb.style.display = "flex";
+    document.getElementById("cs").textContent = `ዝተመርጹ: ${sel.size} | ጠቕላላ: $${tot.toFixed(2)}`;
+  }
+  render();
+}
+
+function wa() {
+  let msg = ["ሰላም! ካብ TIENS ዝርዝር እዞም ፍርያት ክእዝዝ ደልየ ኔረ፦"], tot = 0;
+  sel.forEach(x => { const it = list.find(p => p.code === x); if (it) { msg.push(`• [${it.code}] ${it.name} - $${it.usd.toFixed(2)}`); tot += it.usd; } });
+  msg.push(`\nጠቕላላ: $${tot.toFixed(2)}`);
+  window.open("https://wa.me" + encodeURIComponent(msg.join("\n")), "_blank");
+}
+
+function dlApp() {
+  alert("ነዚ ኣፕ ኣብ ስልክኹም ከም App ንምውራድ (Install)፦\n\n1. ኣብ ላዕሊ የማን ናይ Chrome ሰለስተ ነጥቢ (⋮) ጠውቑ\n2. 'Add to Home screen' ወይ 'Install app' ዝብል ምረጹ!");
+}
+
+document.getElementById("q").oninput = render;
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  cat = b.dataset.c;
+  render();
+});
+render();
+</script>
+</body>
+</html>
