@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TIENS Products Catalog & USD Price List</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" id="my-manifest">
+<script>
+const c=document.createElement('canvas');c.width=c.height=512;
+const x=c.getContext('2d');x.fillStyle='#0f6b3e';x.fillRect(0,0,512,512);
+x.fillStyle='#d4af37';x.font='bold 125px sans-serif';x.textAlign='center';x.fillText('TIENS',256,295);
+const m={name:"TIENS Products & USD Price Guide",short_name:"TIENS Catalog",start_url:location.href,display:"standalone",background_color:"#0f6b3e",theme_color:"#0f6b3e",icons:[{src:c.toDataURL('image/png'),sizes:"512x512",type:"image/png"}]};
+document.getElementById('my-manifest').href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(m));
+</script>
+
   
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
