@@ -1,0 +1,21 @@
+{
+  "name": "TIENS Products & USD Price Guide",
+  "short_name": "TIENS Catalog",
+  "start_url": "/tiens-products/",
+  "scope": "/tiens-products/",
+  "display": "standalone",
+  "background_color": "#0f6b3e",
+  "theme_color": "#0f6b3e",
+  "icons": [
+    {
+      "src": "images/A01.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "images/A01.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
